@@ -644,3 +644,26 @@ public void onItemCreated(ItemCreatedEvent e) {
 Any Spring property can be overridden via `application-*.yml` or environment variables.
 
 Full guide: [docs/extension-points.md](docs/extension-points.md)
+
+
+## Quick Example
+
+Here is the classic "Hello SkillClaw" in under 10 lines:
+
+```java
+@RestController
+public class HelloController {
+    private final SkillClawClient SkillClaw;
+
+    public HelloController(SkillClawClient SkillClaw) {
+        this.SkillClaw = SkillClaw;
+    }
+
+    @GetMapping("/hello/{name}")
+    public Greeting hello(@PathVariable String name) {
+        return SkillClaw.greet(name);
+    }
+}
+```
+
+Build, run, and open `http://localhost:8080/hello/world` — done!
